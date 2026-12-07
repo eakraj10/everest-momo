@@ -342,7 +342,7 @@ h2{font-size:clamp(32px,4vw,48px)}
 .truck-card .eyebrow{margin-bottom:4px;font-size:11.5px}
 .truck-card h3{font-size:30px;color:var(--maroon)}
 .truck-card-addr{color:var(--muted);font-size:14.5px;margin:6px 0 18px}
-.truck-card-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto}
+.truck-card-actions{display:grid;margin-top:auto}
 .truck-card-actions .button{padding:0 12px}
 .truck-card-apps{font-size:13px;color:var(--muted);margin:14px 0 0}
 .truck-card-apps a{color:var(--red);font-weight:700;text-decoration:none}
@@ -381,3 +381,9 @@ h2{font-size:clamp(32px,4vw,48px)}
   .footer-inner{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){.hero-track,.hero-slide{transition:none}}
+
+/* "We do pickup and delivery" notes */
+.hero-note{margin:14px 0 0;font-size:14px;font-weight:600;color:rgba(255,255,255,.78)}
+.hero-note span,.order-note span{color:var(--gold);font-weight:700;margin-right:4px}
+.modal .order-note{margin:18px 0 0;padding:12px 14px;border-radius:10px;background:#f1e8dc;color:var(--ink);font-size:14px;font-weight:600}
+.modal .order-note span{color:var(--red)}
