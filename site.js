@@ -33,8 +33,8 @@ document.querySelectorAll('[data-status]').forEach(el => {
   el.querySelector('[data-status-text]').textContent = open ? `Open now · until ${fmt(c)}` : `Closed · ${next}`;
 });
 
-// Hero slider: one slide per truck. Autoplays (unless reduced motion), pauses on hover/focus,
-// stops for good once the visitor picks a slide. Swipe, arrow keys and #slide-<truck> links work.
+// Hero slider: one slide per truck. Autoplays (unless reduced motion) and keeps switching until the visitor
+// presses pause or picks a truck; the play button always resumes switching. Swipe, arrow keys and #slide-<truck> links work.
 const carousel = document.querySelector('[data-carousel]');
 if (carousel) {
   const track = carousel.querySelector('[data-track]');
@@ -43,7 +43,7 @@ if (carousel) {
   const pauseBtn = carousel.querySelector('[data-pause]');
   const DELAY = 7000;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let index = 0, timer = null, playing = !reduced, hovering = false;
+  let index = 0, timer = null, playing = !reduced;
 
   const go = (n, focusTab = false) => {
     index = (n + slides.length) % slides.length;
@@ -60,8 +60,8 @@ if (carousel) {
   };
   const schedule = () => {
     clearInterval(timer);
-    carousel.classList.toggle('is-paused', !playing || hovering);
-    if (playing && !hovering) timer = setInterval(() => go(index + 1), DELAY);
+    carousel.classList.toggle('is-paused', !playing);
+    if (playing) timer = setInterval(() => go(index + 1), DELAY);
   };
   const stop = () => {
     playing = false;
@@ -86,10 +86,6 @@ if (carousel) {
     go(index + 1);
     schedule();
   });
-  carousel.addEventListener('mouseenter', () => { hovering = true; schedule(); });
-  carousel.addEventListener('mouseleave', () => { hovering = false; schedule(); });
-  carousel.addEventListener('focusin', () => { hovering = true; schedule(); });
-  carousel.addEventListener('focusout', e => { if (!carousel.contains(e.relatedTarget)) { hovering = false; schedule(); } });
 
   // Swipe (touch and pen); a mostly horizontal drag of 50px+ changes slide.
   let x0 = null, y0 = null;
