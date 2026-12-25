@@ -411,3 +411,9 @@ h2{font-size:clamp(32px,4vw,48px)}
 .hero-note span,.order-note span{color:var(--gold);font-weight:700;margin-right:4px}
 .modal .order-note{margin:18px 0 0;padding:12px 14px;border-radius:10px;background:#f1e8dc;color:var(--ink);font-size:14px;font-weight:600}
 .modal .order-note span{color:var(--red)}
+
+/* Truck pages (/sunnyvale/, /san-jose/): links styled as the truck picker, one visit card */
+a.hero-tab{text-decoration:none}
+.visit-one{grid-template-columns:minmax(0,1fr)}
+@media (min-width:900px){.visit-one .visit-card{display:grid;grid-template-columns:1.2fr 1fr}.visit-one .map,.visit-one .map iframe{height:100%;min-height:340px}}
+@media (min-width:900px){.reviews-one-truck .review:first-child{grid-column:1/-1}}
